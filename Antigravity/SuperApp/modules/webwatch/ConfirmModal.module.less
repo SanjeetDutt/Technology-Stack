@@ -1,0 +1,20 @@
+@import '../../src/styles/tokens.less';
+@import '../../src/styles/mixins.less';
+
+.body {
+  .type-body-md();
+  color: var(--text-secondary);
+  margin-bottom: @space-xl;
+}
+
+.mono {
+  font-family: @font-mono;
+  .tabular-nums();
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: @space-sm;
+}

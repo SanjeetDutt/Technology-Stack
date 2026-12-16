@@ -1,0 +1,150 @@
+@import '../../src/styles/tokens.less';
+@import '../../src/styles/mixins.less';
+
+.card {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: @radius-md;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: @space-md;
+
+  @media (min-width: @bp-md) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: @space-lg;
+  }
+}
+
+.identityGroup {
+  display: flex;
+  align-items: center;
+  gap: @space-md;
+  min-width: 0;
+
+  @media (min-width: @bp-md) {
+    flex: 1;
+  }
+}
+
+.desktopDot {
+  display: none;
+  width: 10px;
+  height: 10px;
+  border-radius: @radius-full;
+  flex-shrink: 0;
+
+  @media (min-width: @bp-md) {
+    display: inline-block;
+  }
+}
+
+.dotChanged {
+  background-color: var(--status-success);
+}
+
+.dotError {
+  background-color: var(--status-danger);
+}
+
+.dotNeutral {
+  background-color: var(--status-neutral);
+}
+
+.identityText {
+  min-width: 0;
+  flex: 1;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: @space-sm;
+}
+
+.title {
+  .type-body-md();
+  .truncate();
+  color: var(--text-primary);
+}
+
+.desktopBadge {
+  display: none;
+
+  @media (min-width: @bp-md) {
+    display: inline-flex;
+  }
+}
+
+.url {
+  .type-mono-sm();
+  .truncate();
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.mobileMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: @space-sm;
+
+  @media (min-width: @bp-md) {
+    display: none;
+  }
+}
+
+.desktopTimestamp {
+  display: none;
+
+  @media (min-width: @bp-md) {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+}
+
+.timestamp {
+  .type-mono-sm();
+  .tabular-nums();
+  color: var(--text-secondary);
+}
+
+.footer {
+  padding-top: @space-sm;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: @space-sm;
+
+  @media (min-width: @bp-md) {
+    padding-top: 0;
+    border-top: none;
+    justify-content: flex-end;
+    gap: @space-xs;
+    flex-shrink: 0;
+  }
+}
+
+.seenButton {
+  padding: @space-xs @space-md;
+}
+
+.iconActions {
+  display: flex;
+  align-items: center;
+  gap: @space-xs;
+}
+
+.deleteBtn {
+  &:hover:not(:disabled) {
+    background-color: var(--status-danger-tint);
+    color: var(--status-danger);
+  }
+}

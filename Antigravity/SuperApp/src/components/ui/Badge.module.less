@@ -1,0 +1,77 @@
+@import '../../styles/tokens.less';
+@import '../../styles/mixins.less';
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px @space-sm;
+  border-radius: @radius-full;
+  flex-shrink: 0;
+  .type-label-sm();
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: @radius-full;
+  flex-shrink: 0;
+}
+
+.success {
+  background-color: var(--status-success-tint);
+  color: var(--status-on-success-tint);
+
+  .dot {
+    background-color: var(--status-success);
+  }
+}
+
+.warning {
+  background-color: var(--status-warning-tint);
+  color: var(--status-on-warning-tint);
+
+  .dot {
+    background-color: var(--status-warning);
+  }
+}
+
+.error {
+  background-color: var(--status-danger-tint);
+  color: var(--status-on-danger-tint);
+
+  .dot {
+    background-color: var(--status-danger);
+  }
+}
+
+.status {
+  background-color: var(--status-neutral-tint);
+  color: var(--text-secondary);
+
+  .dot {
+    background-color: var(--status-neutral);
+  }
+}
+
+.numeric {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 @space-xs;
+  border-radius: @radius-full;
+  background-color: var(--status-warning);
+  color: var(--status-on-warning);
+  .type-label-sm();
+  .tabular-nums();
+}
+
+.activityDot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: @radius-full;
+  background-color: var(--status-success);
+}

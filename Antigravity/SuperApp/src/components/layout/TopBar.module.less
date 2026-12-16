@@ -1,0 +1,75 @@
+@import '../../styles/tokens.less';
+@import '../../styles/mixins.less';
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: @topbar-height;
+  background-color: var(--topbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.inner {
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 @space-lg;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: @space-sm;
+
+  @media (min-width: @bp-md) {
+    padding: 0 @space-xl;
+    gap: @space-lg;
+  }
+}
+
+.maxLauncher {
+  max-width: 960px;
+}
+
+.maxWide {
+  max-width: 1120px;
+}
+
+.brandGroup {
+  display: flex;
+  align-items: center;
+  gap: @space-sm;
+}
+
+.backLink {
+  .touch-target();
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -@space-sm;
+  border-radius: @radius-default;
+  color: var(--text-secondary);
+  transition: background-color @duration-state @ease-state;
+  .focus-ring();
+
+  &:hover {
+    background-color: var(--bg-surface-subtle);
+  }
+}
+
+.brandIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: @radius-default;
+  background-color: var(--accent-primary);
+  color: var(--accent-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  .type-title-md();
+  color: var(--text-primary);
+}

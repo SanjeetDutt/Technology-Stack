@@ -1,0 +1,26 @@
+@import '../../src/styles/tokens.less';
+@import '../../src/styles/mixins.less';
+
+.faviconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: @radius-default;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.image {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.initials {
+  .type-label-sm();
+  color: var(--text-secondary);
+}
