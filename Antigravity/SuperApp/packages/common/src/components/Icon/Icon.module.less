@@ -1,0 +1,42 @@
+@import '../../styles/variables.less';
+
+.icon {
+    display: inline-block;
+    width: @icon-glyph-unit;
+    height: @icon-glyph-unit;
+    line-height: 1;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    user-select: none;
+}
+
+.xs {
+    font-size: @icon-size-xs;
+}
+
+.pin {
+    font-size: @icon-size-pin;
+}
+
+.sm {
+    font-size: @icon-size-sm;
+}
+
+.md {
+    font-size: @icon-size-md;
+}
+
+.lg {
+    font-size: @icon-size-lg;
+}
+
+.tile {
+    font-size: @icon-size-tile-mobile;
+
+    @media (min-width: @bp-md) {
+        font-size: @icon-size-tile-desktop;
+    }
+}

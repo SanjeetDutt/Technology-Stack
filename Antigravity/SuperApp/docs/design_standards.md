@@ -51,10 +51,10 @@ Used across WebWatch status badges and the Diff Comparison Viewer:
 
 | Semantic State | Light Theme (Text / Bg Tint) | Dark Theme (Text / Bg Tint) | Usage |
 | :--- | :--- | :--- | :--- |
-| **Success / Active** | `#1E7E48` / `#EBF8F0` | `#57D18C` / `#142E22` | Active cron status, Diff `+` Added lines |
-| **Warning / Changed** | `#B45309` / `#FEF5E7` | `#F4B254` / `#302312` | `Change Detected` alert badge |
-| **Danger / Error** | `#C92A2A` / `#FFF0F0` | `#F87171` / `#33181B` | Failed check status, Diff `-` Removed lines |
-| **Neutral / Paused** | `#525B6B` / `#ECEEF2` | `#9AA3B5` / `#222731` | Paused monitors, Coming Soon tiles |
+| **Success / Changes Detected** | `#1E7E48` / `#EBF8F0` | `#57D18C` / `#142E22` | `Changes Detected` badge, active cron status, Diff `+` Added lines |
+| **Warning / Attention** | `#B45309` / `#FEF5E7` | `#F4B254` / `#302312` | Launcher unread alert badge, attention callouts |
+| **Danger / Error** | `#C92A2A` / `#FFF0F0` | `#F87171` / `#33181B` | Failed check (`Error`) status, Diff `-` Removed lines |
+| **Neutral / No Changes / Paused** | `#525B6B` / `#ECEEF2` | `#9AA3B5` / `#222731` | `No Changes` badge, paused monitors, `SOON` placeholder tiles |
 
 ## 3. Typography & Hierarchy
 
@@ -68,11 +68,11 @@ Used across WebWatch status badges and the Diff Comparison Viewer:
   * Technical / Metadata (URLs, Cron badges): `12px` (`0.75rem`), Mono/Regular (`400`).
 
 ## 4. Layout & Component Specifications
-
-### Personal App Launcher Dashboard (`/`)
-* **Top Bar:** `56px` height, sticky with subtle backdrop blur (`backdrop-filter: blur(12px)`). Houses the Theme Switcher pill (`Light` | `Dark` | `System`) and Search trigger.
-* **Pinned Apps Dock:** Centered container (`max-width: 960px`) styled with `--bg-surface-subtle` and `16px` border-radius, separated from the main grid by a subtle divider and `"PINNED"` micro-label.
-* **App Grid:** Responsive CSS Grid (`repeat(auto-fill, minmax(104px, 1fr))`) with `24px` gap.
-* **App Icon Anatomy:** `68px x 68px` squircle (`border-radius: 18px`) with subtle inner highlight and soft ambient shadow.
-  * *Edit Mode:* Tiles display a subtle dashed border (`--accent-primary`), a top-left pin toggle badge, and smooth spring drag-and-drop transitions.
-  * *Placeholder Apps:* Rendered at `55%` opacity with a subtle `"SOON"` pill badge to preview future grid density.
+- **Sticky Top Bar (Stitch):** `56px` height with subtle backdrop blur (`backdrop-filter: blur(12px)`). Displays brand/back navigation on the left and the single Light/Dark Theme Toggle Switch on the right.
+- **Personal App Launcher (`/`):** Centered `960px` container with `PINNED` dock (`16px` radius, `--bg-surface-subtle`) and `ALL APPS` responsive grid (`repeat(auto-fill, minmax(104px, 1fr))`, `24px` gap; 3 columns on mobile). App icons are `68px x 68px` squircles (`18px` radius); placeholder `"SOON"` tiles render at `55%` opacity.
+- **WebWatch (`/apps/webwatch`):** Centered `1120px` container with 4-column KPI card (`2x2` on mobile), monitor rows/cards (`12px` radius), bottom-right floating `+ Add Website` CTA, and Add/Edit modal (`520px` max-width) containing Label, Target URL, and the 24-hour cron schedule notice.
+- Every component should be lazy-loaded so that the initial package size is small
+- Use a skeleton loader while the component is loading.
+- Develop all components with a mobile-first approach.
+- Add a slide-in animation from the right when opening a new page; when going back, use a slide-to-left animation. Page animation should follow an ease-in-out transition   
+- All components should have linear transitions if their state is changing.

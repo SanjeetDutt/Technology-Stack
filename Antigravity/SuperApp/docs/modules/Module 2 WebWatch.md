@@ -60,16 +60,16 @@ Displays the filtered list of watched sites with a live count (`N sites`) and an
   - **Mark as Seen:** Primary row action button (disabled and labeled **Seen** when status is already `No Changes`). Clicking marks the record as seen and changes its status to `No Changes`.
   - **Refresh (Reset & Recheck):** Opens a confirmation modal (**Reset & Recheck Monitor?**) that completely resets the monitor's details (timestamps and change state) and sets its status to `No Changes`.
   - **Pause / Resume:** Toggles whether the monitor is included in scheduled cron runs (`pause` / `play_arrow` icon).
-  - **Edit:** Opens the Add/Edit Website Monitor modal pre-filled with the monitor's current label, URL, and cron interval.
+  - **Edit:** Opens the Add/Edit Website Monitor modal pre-filled with the monitor's current label and target URL.
   - **Delete:** Removes the monitor from the list.
 
 #### 4. Add / Edit Website Monitor Modal
 A shared modal opened from either the floating **+ Add Website** button (Add mode) or a row's **Edit** button (Edit mode):
 
-- **Fields:**
+- **Fields & Schedule Notice:**
   - **Label:** Custom display name for the monitor.
   - **Target URL:** Endpoint URL to monitor.
-  - **Cron Interval:** Selectable schedule (`5m`, `15m`, `1h`, `6h`).
+  - **Cron Schedule Notice:** Informational box displaying `"Cron jobs will run once in every 24 hours."` and live `"Next cron job in MM:SS"` countdown synced with the dashboard timer.
 
 - **Debounced Validation (300ms):**
   - **URL Validation:** Verifies the entered Target URL is a valid `http://` or `https://` URL with a valid host.
@@ -78,7 +78,7 @@ A shared modal opened from either the floating **+ Add Website** button (Add mod
 
 - **Behavior:**
   - **Add Mode:** Prepends a new monitor with status `No Changes`, `paused: false`, and `Last checked Just now`.
-  - **Edit Mode:** Updates the selected monitor's label, fallback initials, URL, and cron interval in place.
+  - **Edit Mode:** Updates the selected monitor's label, fallback initials, and target URL in place.
 
 #### 5. Responsive Breakpoints
 - **Mobile (`390px`):** Single-column stacked cards with 2×2 KPI tiles and row actions placed in a clean card footer below the status and timestamp.

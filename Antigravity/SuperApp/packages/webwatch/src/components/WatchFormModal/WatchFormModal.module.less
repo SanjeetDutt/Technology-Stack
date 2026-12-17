@@ -1,0 +1,58 @@
+@import '../../../../common/src/styles/variables.less';
+@import '../../../../common/src/styles/mixins.less';
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: @space-lg;
+}
+
+.scheduleCard {
+    border-radius: @radius-md;
+    background-color: var(--bg-canvas);
+    border: @border-thin solid var(--border-subtle);
+    padding: @space-md;
+    display: flex;
+    align-items: flex-start;
+    gap: @space-sm;
+
+    html.dark & {
+        background-color: var(--bg-surface-subtle);
+    }
+}
+
+.scheduleIcon {
+    color: var(--accent-primary);
+    flex-shrink: 0;
+    margin-top: @space-2xs;
+}
+
+.scheduleBody {
+    display: flex;
+    flex-direction: column;
+    gap: @space-xs;
+}
+
+.scheduleTitle {
+    .type-body-sm();
+    color: var(--text-primary);
+}
+
+.scheduleSub {
+    .type-body-sm();
+    color: var(--text-secondary);
+}
+
+.countdown {
+    .type-mono-sm();
+    .tabular-nums();
+    color: var(--text-primary);
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: @space-sm;
+    padding-top: @space-sm;
+}

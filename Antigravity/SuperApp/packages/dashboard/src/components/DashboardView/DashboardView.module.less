@@ -1,0 +1,133 @@
+@import '../../../../common/src/styles/variables.less';
+@import '../../../../common/src/styles/mixins.less';
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.headerSection {
+    display: flex;
+    flex-direction: column;
+    gap: @space-lg;
+}
+
+.headerRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: @space-md;
+
+    @media (min-width: @bp-md) {
+        align-items: flex-end;
+        gap: @space-lg;
+    }
+}
+
+.greetingBlock {
+    display: flex;
+    flex-direction: column;
+    gap: @space-xs;
+}
+
+.greeting {
+    .type-headline-lg();
+    color: var(--text-primary);
+}
+
+.datetime {
+    .type-mono-sm();
+    .tabular-nums();
+    color: var(--text-secondary);
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: @space-md;
+    width: 100%;
+
+    @media (min-width: @bp-md) {
+        width: auto;
+    }
+}
+
+.searchWrap {
+    position: relative;
+    flex: 1;
+    min-width: @search-min-w;
+
+    @media (min-width: @bp-sm) {
+        width: @search-desktop-w;
+        flex: none;
+    }
+}
+
+.searchIcon {
+    position: absolute;
+    left: @space-md;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.clearBtn {
+    position: absolute;
+    right: @space-xs;
+    top: 50%;
+    transform: translateY(-50%);
+    width: @clear-btn-size;
+    height: @clear-btn-size;
+    border: none;
+    border-radius: @radius-default;
+    background: transparent;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .focus-ring();
+
+    &:hover {
+        background-color: var(--bg-surface-subtle);
+    }
+}
+
+.editBanner {
+    padding: @space-md @space-lg;
+    border-radius: @radius-md;
+    background-color: var(--accent-tint);
+    border: @border-thin solid var(--accent-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: @space-md;
+}
+
+.editBannerInfo {
+    display: flex;
+    align-items: center;
+    gap: @space-sm;
+    color: var(--accent-on-tint);
+    .type-body-sm();
+}
+
+.resetBtn {
+    background: transparent;
+    border: none;
+    padding: @space-xs;
+    color: var(--accent-on-tint);
+    text-decoration: underline;
+    text-underline-offset: @space-2xs;
+    flex-shrink: 0;
+    .type-label-sm();
+    .focus-ring();
+}
+
+.divider {
+    border-top: @border-thin solid var(--border-subtle);
+}

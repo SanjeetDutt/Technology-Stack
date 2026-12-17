@@ -1,0 +1,36 @@
+@import '../../styles/variables.less';
+@import '../../styles/mixins.less';
+
+.fallback {
+    max-width: @modal-standard-max;
+    margin: @space-2xl auto;
+    padding: @space-xl;
+    border-radius: @radius-lg;
+    background-color: var(--bg-surface);
+    border: @border-thin solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: @space-md;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: @space-sm;
+    color: var(--status-danger);
+}
+
+.title {
+    .type-title-md();
+    color: var(--text-primary);
+}
+
+.message {
+    .type-body-sm();
+    color: var(--text-secondary);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+}

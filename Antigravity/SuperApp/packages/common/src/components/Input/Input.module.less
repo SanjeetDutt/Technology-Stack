@@ -1,0 +1,74 @@
+@import '../../styles/variables.less';
+@import '../../styles/mixins.less';
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: @space-xs;
+}
+
+.label {
+    .type-label-md();
+    color: var(--text-primary);
+}
+
+.inputWrap {
+    position: relative;
+}
+
+.input {
+    width: 100%;
+    min-height: @touch-min-size;
+    padding: 0 @space-md;
+    border-radius: @radius-default;
+    background-color: var(--bg-canvas);
+    border: @border-thin solid var(--border-subtle);
+    color: var(--text-primary);
+    transition:
+        border-color @duration-state @ease-state,
+        box-shadow @duration-state @ease-state;
+    .type-body-md();
+    .focus-ring();
+
+    &::placeholder {
+        color: var(--text-secondary);
+    }
+
+    html.dark & {
+        background-color: var(--bg-surface-subtle);
+    }
+}
+
+.withLeadingIcon {
+    padding-left: @space-input-icon;
+}
+
+.withClearBtn {
+    padding-right: @space-input-icon;
+}
+
+.mono {
+    .type-mono-sm();
+}
+
+.error {
+    border-color: var(--status-danger);
+}
+
+.valid {
+    border-color: var(--status-success);
+}
+
+.feedback {
+    min-height: @feedback-min-height;
+    .type-body-sm();
+    color: var(--text-secondary);
+}
+
+.feedbackError {
+    color: var(--status-danger);
+}
+
+.feedbackValid {
+    color: var(--status-success);
+}

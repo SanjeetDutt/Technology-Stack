@@ -13,27 +13,20 @@
     
     - **Default Behavior:** Upon first launch, the application must automatically detect and apply the user's operating system/browser theme preference (`prefers-color-scheme: light` or `dark`).
         
-    - **Manual Switching:** Users can manually switch between **Light** and **Dark**, When application loads for the first time, the theme should default to the system setting theme
+    - **Manual Switching:** Users can manually switch between **Light** and **Dark** using the Theme Toggle Switch in the sticky top bar.
         
-    - **Persistence:** Manual theme selections are persisted locally (e.g., via `localStorage`) across PWA sessions, while selecting "System" resumes live syncing with OS theme changes.
+    - **Persistence:** Manual theme selections are persisted locally (via `localStorage`) across PWA sessions.
         
-2. **Global Shell / App Bar:**
+2. **Global Shell / App Bar (Stitch Top Bar):**
     
-    - Minimalist top or floating navigation bar present across the launcher and all micro-apps.
+    - Minimalist `56px` sticky frosted navigation bar (`backdrop-filter: blur(12px)`) present across the launcher and all micro-apps.
         
-    - **Left:** "Home / Launcher" button (grid icon) to return to the main dashboard from any sub-app, plus active micro-app title/breadcrumb.
+    - **On Launcher (`/`):** Left displays the SuperApp icon and `SuperApp` title; Right displays the Light/Dark Theme Toggle Switch. Search/filtering lives inline inside the Launcher header area.
         
-    - **Right:** Global search/command palette trigger (`Cmd+K`), Notification Bell (with unread badge for WebWatch alerts), and the Theme Switcher (`Light` / `Dark`).
-        
-3. **Routing Architecture:**
-    
-    - `/` — Personal App Launcher Dashboard
-        
-    - `/apps/webwatch` — WebWatch Monitoring Dashboard
+    - **On Micro-Apps (e.g., `/apps/webwatch`):** Left displays a Back arrow button linking to `/` alongside the active micro-app icon and title (`WebWatch`); Right displays the Light/Dark Theme Toggle Switch.
         
 
-## 4. Functional Specifications
-### 5. Modules
+## 4. Modules
 The application is distributed across various modules as follows:
 
 | No  | Module Name                     | URL            | Details in                                   |

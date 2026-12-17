@@ -1,0 +1,39 @@
+@import '../../../../../common/src/styles/variables.less';
+
+.viewport {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.slideInRight {
+    animation: slide-in-from-right @duration-page @ease-page;
+}
+
+.slideToLeft {
+    animation: slide-back-to-left @duration-page @ease-page;
+}
+
+@keyframes slide-in-from-right {
+    from {
+        opacity: 0;
+        transform: translateX(@space-xl);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slide-back-to-left {
+    from {
+        opacity: 0;
+        transform: translateX(-@space-xl);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}

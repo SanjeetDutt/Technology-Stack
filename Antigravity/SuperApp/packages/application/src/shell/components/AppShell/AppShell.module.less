@@ -1,0 +1,41 @@
+@import '../../../../../common/src/styles/variables.less';
+@import '../../../../../common/src/styles/mixins.less';
+
+.shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.statusBanner {
+    position: sticky;
+    top: 0;
+    z-index: @z-banner;
+    padding: @space-sm @space-lg;
+    background-color: var(--accent-tint);
+    border-bottom: @border-thin solid var(--border-subtle);
+    color: var(--accent-on-tint);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: @space-md;
+    .type-body-sm();
+}
+
+.offlineBanner {
+    background-color: var(--status-warning-tint);
+    color: var(--status-on-warning-tint);
+}
+
+.bannerText {
+    display: flex;
+    align-items: center;
+    gap: @space-sm;
+}
+
+.bannerActions {
+    display: flex;
+    align-items: center;
+    gap: @space-xs;
+    flex-shrink: 0;
+}

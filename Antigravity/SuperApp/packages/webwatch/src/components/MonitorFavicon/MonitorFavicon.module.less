@@ -1,0 +1,26 @@
+@import '../../../../common/src/styles/variables.less';
+@import '../../../../common/src/styles/mixins.less';
+
+.faviconBox {
+    width: @favicon-box-size;
+    height: @favicon-box-size;
+    border-radius: @radius-default;
+    background-color: var(--bg-surface-subtle);
+    border: @border-thin solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.image {
+    width: @favicon-img-size;
+    height: @favicon-img-size;
+    object-fit: contain;
+}
+
+.initials {
+    .type-label-sm();
+    color: var(--text-secondary);
+}

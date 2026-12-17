@@ -1,0 +1,84 @@
+@import '../../styles/variables.less';
+
+.skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: @space-xl;
+    width: 100%;
+    padding: @space-xl @space-lg;
+    margin: 0 auto;
+
+    @media (min-width: @bp-md) {
+        padding: @space-2xl @space-xl;
+    }
+}
+
+.launcherWidth {
+    max-width: @container-launcher-max;
+}
+
+.wideWidth {
+    max-width: @container-wide-max;
+}
+
+.block {
+    border-radius: @radius-md;
+    background: linear-gradient(
+        90deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 50%,
+        var(--skeleton-base) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer @duration-skeleton @ease-state infinite;
+}
+
+.titleLine {
+    height: @skeleton-title-h;
+    width: 40%;
+}
+
+.subLine {
+    height: @skeleton-line-h;
+    width: 65%;
+}
+
+.tileGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: @grid-gap-mobile;
+
+    @media (min-width: @bp-md) {
+        grid-template-columns: repeat(auto-fill, minmax(@skeleton-tile-w, 1fr));
+        gap: @grid-gap-desktop;
+    }
+}
+
+.tileSkeleton {
+    width: @icon-tile-size;
+    height: @icon-tile-size;
+    border-radius: @radius-squircle;
+    margin: 0 auto;
+}
+
+.cardSkeleton {
+    height: @skeleton-card-h;
+    width: 100%;
+    border-radius: @radius-md;
+}
+
+.rowList {
+    display: flex;
+    flex-direction: column;
+    gap: @space-md;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}

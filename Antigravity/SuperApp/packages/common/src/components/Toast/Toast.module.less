@@ -1,0 +1,64 @@
+@import '../../styles/variables.less';
+@import '../../styles/mixins.less';
+
+.toast {
+    position: fixed;
+    z-index: @z-toast;
+    bottom: @space-lg;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - @space-2xl);
+    max-width: @toast-max;
+    padding: @space-md @space-lg;
+    border-radius: @radius-md;
+    background-color: var(--toast-bg);
+    color: var(--toast-text);
+    border: @border-thin solid var(--border-subtle);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: @space-sm;
+    animation: toast-in @duration-enter @ease-enter;
+
+    @media (min-width: @bp-md) {
+        width: auto;
+        transform: none;
+        bottom: @space-xl;
+    }
+}
+
+.bottomRight {
+    @media (min-width: @bp-md) {
+        left: auto;
+        right: @space-xl;
+    }
+}
+
+.bottomLeft {
+    bottom: @space-fab-clearance;
+
+    @media (min-width: @bp-md) {
+        bottom: @space-xl;
+        left: @space-xl;
+    }
+}
+
+.icon {
+    color: var(--accent-primary);
+    flex-shrink: 0;
+}
+
+.message {
+    .type-body-sm();
+    .truncate();
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

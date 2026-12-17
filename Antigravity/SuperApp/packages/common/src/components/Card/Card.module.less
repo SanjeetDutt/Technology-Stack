@@ -1,0 +1,16 @@
+@import '../../styles/variables.less';
+
+.card {
+    background-color: var(--bg-surface);
+    border: @border-thin solid var(--border-subtle);
+    border-radius: @radius-md;
+    padding: @space-lg;
+    transition:
+        border-color @duration-state @ease-state,
+        background-color @duration-state @ease-state;
+}
+
+.subtle {
+    background-color: var(--bg-surface-subtle);
+    border-radius: @radius-lg;
+}

@@ -1,0 +1,64 @@
+@import '../../../../common/src/styles/variables.less';
+@import '../../../../common/src/styles/mixins.less';
+
+.pinnedSection {
+    background-color: var(--bg-surface-subtle);
+    border-radius: @radius-lg;
+    padding: @space-lg;
+    display: flex;
+    flex-direction: column;
+    gap: @space-md;
+
+    @media (min-width: @bp-md) {
+        padding: @space-xl;
+        gap: @space-lg;
+    }
+}
+
+.allAppsSection {
+    padding: 0 @space-lg;
+    display: flex;
+    flex-direction: column;
+    gap: @space-md;
+
+    @media (min-width: @bp-md) {
+        padding: 0;
+        gap: @space-lg;
+    }
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sectionTitle {
+    .type-label-sm();
+    text-transform: uppercase;
+    letter-spacing: @ls-uppercase;
+    color: var(--text-secondary);
+}
+
+.sectionCount {
+    .type-mono-sm();
+    .tabular-nums();
+    color: var(--text-secondary);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: @grid-gap-mobile;
+
+    @media (min-width: @bp-md) {
+        grid-template-columns: repeat(auto-fill, minmax(@tile-desktop-w, 1fr));
+        gap: @grid-gap-desktop;
+    }
+}
+
+.emptyText {
+    .type-body-sm();
+    color: var(--text-secondary);
+    padding: @space-sm 0;
+}

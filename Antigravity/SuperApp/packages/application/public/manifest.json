@@ -1,0 +1,17 @@
+{
+    "name": "SuperApp",
+    "short_name": "SuperApp",
+    "description": "Personal App Launcher & WebWatch monitoring workspace",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#F6F7F9",
+    "theme_color": "#3B5BDB",
+    "icons": [
+        {
+            "src": "/icons/superapp-icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}
