@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -26,8 +26,11 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.DockerImageName;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -123,13 +126,86 @@ class WebWatchIntegrationTest {
     }
 
     @Test
-    void shouldEnforceTableLevelUniqueLabelConstraint() {
+    void shouldAllowDuplicateLabelWhenPreviousRecordIsSoftDeleted() {
         Instant now = Instant.parse("2026-12-12T00:00:00Z");
-        insertWebsite(UUID.randomUUID(), "Unique Label", "https://one.example/", now, false, now);
+        UUID deletedId = UUID.randomUUID();
+        UUID activeId = UUID.randomUUID();
+        insertWebsite(deletedId, "Reusable Label", "https://one.example/", now, false, now);
+        insertWebsite(activeId, "Reusable Label", "https://two.example/", now.plusSeconds(60), false, null);
 
-        assertThatThrownBy(() ->
-                insertWebsite(UUID.randomUUID(), "Unique Label", "https://two.example/", now, false, null))
-                .isInstanceOf(DataIntegrityViolationException.class);
+        List<WebsiteSummaryResponse> results = websiteService.getActiveWebsites();
+        assertThat(results).hasSize(1);
+        assertThat(results.get(0).id()).isEqualTo(activeId);
+        assertThat(results.get(0).label()).isEqualTo("Reusable Label");
+    }
+
+    @Test
+    void shouldSupportFullWebsiteLifecycleAndCrawlEndpoints() throws Exception {
+        mockMvc.perform(post("/api/v1/web-watch")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"label\":\"Google India\",\"URL\":\"https://www.google.co.in\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value(true));
+
+        // Duplicate active label rejected with 400
+        mockMvc.perform(post("/api/v1/web-watch")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"label\":\"Google India\",\"URL\":\"https://www.google.com\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errorCode").value("DUPLICATE_WEBSITE_LABEL"));
+
+        UUID websiteId = websiteService.getActiveWebsites().get(0).id();
+
+        mockMvc.perform(put("/api/v1/web-watch/{id}", websiteId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"label\":\"Google IN\",\"URL\":\"https://google.co.in/\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value(true));
+
+        mockMvc.perform(patch("/api/v1/web-watch/{id}/pause", websiteId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value(true));
+
+        mockMvc.perform(patch("/api/v1/web-watch/{id}/resume", websiteId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value(true));
+
+        mockMvc.perform(post("/api/v1/web-watch/{id}/crawl", websiteId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"CHANGE_DETECTED\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value(true));
+
+        mockMvc.perform(patch("/api/v1/web-watch/{id}/seen", websiteId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value(true));
+
+        mockMvc.perform(get("/api/v1/web-watch"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].label").value("Google IN"))
+                .andExpect(jsonPath("$[0].URL").value("https://google.co.in/"))
+                .andExpect(jsonPath("$[0].isPaused").value(false))
+                .andExpect(jsonPath("$[0].status").value("CHANGE_DETECTED"))
+                .andExpect(jsonPath("$[0].lastSeen").isNotEmpty());
+
+        mockMvc.perform(delete("/api/v1/web-watch/{id}", websiteId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value(true));
+
+        mockMvc.perform(get("/api/v1/web-watch"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
+
+        // Soft-deleted ID now returns 404
+        mockMvc.perform(patch("/api/v1/web-watch/{id}/pause", websiteId))
+                .andExpect(status().isNotFound());
+
+        // Soft-deleted label can be reused
+        mockMvc.perform(post("/api/v1/web-watch")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"label\":\"Google IN\",\"URL\":\"https://google.co.in/\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value(true));
     }
 
     @Test
@@ -137,7 +213,14 @@ class WebWatchIntegrationTest {
         mockMvc.perform(get("/v3/api-docs"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.info.title").value("WebWatch Service API"))
-                .andExpect(jsonPath("$.paths['/api/v1/web-watch'].get").exists());
+                .andExpect(jsonPath("$.paths['/api/v1/web-watch'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/web-watch'].post").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/web-watch/{id}'].put").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/web-watch/{id}'].delete").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/web-watch/{id}/pause'].patch").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/web-watch/{id}/resume'].patch").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/web-watch/{id}/crawl'].post").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/web-watch/{id}/seen'].patch").exists());
     }
 
     private void insertWebsite(

@@ -11,10 +11,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 /**
@@ -25,8 +27,13 @@ public class GlobalExceptionHandler {
 
     private static final String RESOURCE_NOT_FOUND_CODE = "RESOURCE_NOT_FOUND";
     private static final String VALIDATION_ERROR_CODE = "VALIDATION_FAILED";
+    private static final String DUPLICATE_LABEL_CODE = "DUPLICATE_WEBSITE_LABEL";
+    private static final String INVALID_CRAWL_STATUS_CODE = "INVALID_CRAWL_STATUS";
+    private static final String INVALID_PARAMETER_CODE = "INVALID_PARAMETER";
+    private static final String MALFORMED_BODY_CODE = "MALFORMED_REQUEST_BODY";
     private static final String INTERNAL_ERROR_CODE = "INTERNAL_SERVER_ERROR";
     private static final String VALIDATION_FAILED_MESSAGE = "Request validation failed.";
+    private static final String MALFORMED_BODY_MESSAGE = "Malformed JSON request payload.";
     private static final String GENERIC_ERROR_MESSAGE = "An unexpected error occurred.";
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
@@ -49,6 +56,82 @@ public class GlobalExceptionHandler {
                 request.getRequestURI(), traceId, ex.getMessage());
 
         return buildResponse(HttpStatus.NOT_FOUND, RESOURCE_NOT_FOUND_CODE, ex.getMessage(), request, List.of(), traceId);
+    }
+
+    @ExceptionHandler(DuplicateWebsiteLabelException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateLabel(
+            DuplicateWebsiteLabelException ex,
+            HttpServletRequest request
+    ) {
+        String traceId = resolveTraceId();
+        log.warn("Duplicate website label path={} traceId={} message={}",
+                request.getRequestURI(), traceId, ex.getMessage());
+
+        return buildResponse(
+                HttpStatus.BAD_REQUEST,
+                DUPLICATE_LABEL_CODE,
+                ex.getMessage(),
+                request,
+                List.of(new FieldErrorDetail("label", ex.getMessage())),
+                traceId
+        );
+    }
+
+    @ExceptionHandler(InvalidCrawlStatusException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidCrawlStatus(
+            InvalidCrawlStatusException ex,
+            HttpServletRequest request
+    ) {
+        String traceId = resolveTraceId();
+        log.warn("Invalid crawl status path={} traceId={} message={}",
+                request.getRequestURI(), traceId, ex.getMessage());
+
+        return buildResponse(
+                HttpStatus.BAD_REQUEST,
+                INVALID_CRAWL_STATUS_CODE,
+                ex.getMessage(),
+                request,
+                List.of(new FieldErrorDetail("status", ex.getMessage())),
+                traceId
+        );
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handleTypeMismatch(
+            MethodArgumentTypeMismatchException ex,
+            HttpServletRequest request
+    ) {
+        String traceId = resolveTraceId();
+        String message = "Invalid value for parameter '" + ex.getName() + "'.";
+        log.warn("Parameter type mismatch path={} traceId={} param={}",
+                request.getRequestURI(), traceId, ex.getName());
+
+        return buildResponse(
+                HttpStatus.BAD_REQUEST,
+                INVALID_PARAMETER_CODE,
+                message,
+                request,
+                List.of(new FieldErrorDetail(ex.getName(), message)),
+                traceId
+        );
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErrorResponse> handleMalformedBody(
+            HttpMessageNotReadableException ex,
+            HttpServletRequest request
+    ) {
+        String traceId = resolveTraceId();
+        log.warn("Malformed request payload path={} traceId={}", request.getRequestURI(), traceId);
+
+        return buildResponse(
+                HttpStatus.BAD_REQUEST,
+                MALFORMED_BODY_CODE,
+                MALFORMED_BODY_MESSAGE,
+                request,
+                List.of(),
+                traceId
+        );
     }
 
     @ExceptionHandler(NoResourceFoundException.class)

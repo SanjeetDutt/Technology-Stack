@@ -116,3 +116,4 @@ The following is the list of previous implementations
 | --- | ------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | 1   | [[Antigravity/SuperAppAPI/docs/Implementations/001_initial_setup\|001_initial_setup]] | Intial setup of the API repository                  |
 | 2   | [[002_service_impl_and_lombok_entities]]                                              | Updating service implementation and Lombok entities |
+| 3   | [[003_webwatch_crud_and_crawl_endpoints]]                                             | Implementing WebWatch CRUD, lifecycle, and crawl APIs |

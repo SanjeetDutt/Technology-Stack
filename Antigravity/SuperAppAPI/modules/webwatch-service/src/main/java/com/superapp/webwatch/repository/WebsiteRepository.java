@@ -2,6 +2,7 @@ package com.superapp.webwatch.repository;
 
 import com.superapp.webwatch.model.Website;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -42,4 +43,10 @@ public interface WebsiteRepository extends JpaRepository<Website, UUID> {
             nativeQuery = true
     )
     List<WebsiteLatestCrawlProjection> findActiveWebsitesWithLatestCrawl(@Param("maxResults") int maxResults);
+
+    Optional<Website> findByIdAndDeletedAtIsNull(UUID id);
+
+    boolean existsByLabelAndDeletedAtIsNull(String label);
+
+    boolean existsByLabelAndIdNotAndDeletedAtIsNull(String label, UUID id);
 }

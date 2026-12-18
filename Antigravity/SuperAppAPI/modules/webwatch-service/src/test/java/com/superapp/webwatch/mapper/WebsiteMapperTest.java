@@ -1,6 +1,10 @@
 package com.superapp.webwatch.mapper;
 
+import com.superapp.webwatch.dto.CreateWebsiteRequest;
 import com.superapp.webwatch.dto.WebsiteSummaryResponse;
+import com.superapp.webwatch.model.CrawlHistory;
+import com.superapp.webwatch.model.CrawlStatus;
+import com.superapp.webwatch.model.Website;
 import com.superapp.webwatch.repository.WebsiteLatestCrawlProjection;
 import java.sql.Timestamp;
 import java.time.Instant;
@@ -59,6 +63,39 @@ class WebsiteMapperTest {
         assertThat(response.lastRun()).isEqualTo(runAt);
         assertThat(response.lastSeen()).isEqualTo(seenAt);
         assertThat(response.status()).isEqualTo("CHANGE_DETECTED");
+    }
+
+    @Test
+    void shouldMapCreateRequestToWebsiteEntityWithDefaults() {
+        Instant now = Instant.parse("2026-12-18T10:00:00Z");
+        CreateWebsiteRequest request = new CreateWebsiteRequest("Google India", "https://www.google.co.in");
+
+        Website entity = mapper.toNewEntity(request, now);
+
+        assertThat(entity.getLabel()).isEqualTo("Google India");
+        assertThat(entity.getUrl()).isEqualTo("https://www.google.co.in");
+        assertThat(entity.getCreatedAt()).isEqualTo(now);
+        assertThat(entity.isPaused()).isFalse();
+        assertThat(entity.getDeletedAt()).isNull();
+    }
+
+    @Test
+    void shouldMapCrawlHistoryEntityWithNullSeenAt() {
+        Instant runAt = Instant.parse("2026-12-18T10:00:00Z");
+        Website website = Website.builder()
+                .id(UUID.randomUUID())
+                .label("Site")
+                .url("https://site.com/")
+                .createdAt(runAt)
+                .build();
+        CrawlStatus status = CrawlStatus.builder().status("CHANGE_DETECTED").build();
+
+        CrawlHistory history = mapper.toCrawlHistoryEntity(website, status, runAt);
+
+        assertThat(history.getWebsite()).isSameAs(website);
+        assertThat(history.getStatus()).isSameAs(status);
+        assertThat(history.getRunAt()).isEqualTo(runAt);
+        assertThat(history.getSeenAt()).isNull();
     }
 
     private record StubProjection(

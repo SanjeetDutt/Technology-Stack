@@ -35,7 +35,7 @@ public class Website {
     @Column(name = "id", nullable = false, columnDefinition = "BINARY(16)")
     private UUID id;
 
-    @Column(name = "label", nullable = false, unique = true, length = LABEL_MAX_LENGTH)
+    @Column(name = "label", nullable = false, length = LABEL_MAX_LENGTH)
     private String label;
 
     @Column(name = "URL", nullable = false, length = URL_MAX_LENGTH)

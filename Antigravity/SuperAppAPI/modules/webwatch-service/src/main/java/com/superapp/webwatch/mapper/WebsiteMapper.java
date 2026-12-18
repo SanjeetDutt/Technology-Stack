@@ -1,6 +1,10 @@
 package com.superapp.webwatch.mapper;
 
+import com.superapp.webwatch.dto.CreateWebsiteRequest;
 import com.superapp.webwatch.dto.WebsiteSummaryResponse;
+import com.superapp.webwatch.model.CrawlHistory;
+import com.superapp.webwatch.model.CrawlStatus;
+import com.superapp.webwatch.model.Website;
 import com.superapp.webwatch.repository.WebsiteLatestCrawlProjection;
 import java.sql.Timestamp;
 import java.time.Instant;
@@ -8,7 +12,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Component;
 
 /**
- * Maps database projections to immutable WebWatch API response records.
+ * Maps between WebWatch persistence models/projections and immutable API records.
  */
 @Component
 public class WebsiteMapper {
@@ -23,6 +27,22 @@ public class WebsiteMapper {
                 toInstant(projection.getLastSeen()),
                 projection.getStatus()
         );
+    }
+
+    public Website toNewEntity(CreateWebsiteRequest request, Instant createdAt) {
+        return Website.builder()
+                .label(request.label())
+                .url(request.url())
+                .createdAt(createdAt)
+                .build();
+    }
+
+    public CrawlHistory toCrawlHistoryEntity(Website website, CrawlStatus status, Instant runAt) {
+        return CrawlHistory.builder()
+                .website(website)
+                .runAt(runAt)
+                .status(status)
+                .build();
     }
 
     private Instant toInstant(Timestamp timestamp) {
