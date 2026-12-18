@@ -112,6 +112,7 @@ All five services must follow these shared implementation rules:
 ## 4. Previous implementation
 The following is the list of previous implementations
 
-| SN  | Name                                                                                  | Objective                          |
-| --- | ------------------------------------------------------------------------------------- | ---------------------------------- |
-| 1   | [[Antigravity/SuperAppAPI/docs/Implementations/001_initial_setup\|001_initial_setup]] | Intial setup of the API repository |
+| SN  | Name                                                                                  | Objective                                           |
+| --- | ------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| 1   | [[Antigravity/SuperAppAPI/docs/Implementations/001_initial_setup\|001_initial_setup]] | Intial setup of the API repository                  |
+| 2   | [[002_service_impl_and_lombok_entities]]                                              | Updating service implementation and Lombok entities |

@@ -1,10 +1,11 @@
-package com.superapp.webwatch.service;
+package com.superapp.webwatch.service.impl;
 
 import com.superapp.webwatch.config.WebWatchProperties;
 import com.superapp.webwatch.dto.WebsiteSummaryResponse;
 import com.superapp.webwatch.mapper.WebsiteMapper;
 import com.superapp.webwatch.repository.WebsiteLatestCrawlProjection;
 import com.superapp.webwatch.repository.WebsiteRepository;
+import com.superapp.webwatch.service.WebsiteService;
 import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.List;
@@ -19,7 +20,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class WebsiteServiceTest {
+class WebsiteServiceImplTest {
 
     @Mock
     private WebsiteRepository websiteRepository;
@@ -27,7 +28,7 @@ class WebsiteServiceTest {
     @Test
     void shouldReturnEmptyListWhenNoActiveWebsitesExist() {
         WebWatchProperties properties = new WebWatchProperties(500, null);
-        WebsiteService service = new WebsiteService(websiteRepository, new WebsiteMapper(), properties);
+        WebsiteService service = new WebsiteServiceImpl(websiteRepository, new WebsiteMapper(), properties);
         when(websiteRepository.findActiveWebsitesWithLatestCrawl(500)).thenReturn(List.of());
 
         List<WebsiteSummaryResponse> results = service.getActiveWebsites();
@@ -39,7 +40,7 @@ class WebsiteServiceTest {
     @Test
     void shouldMapPausedAndUncrawledWebsites() {
         WebWatchProperties properties = new WebWatchProperties(100, null);
-        WebsiteService service = new WebsiteService(websiteRepository, new WebsiteMapper(), properties);
+        WebsiteService service = new WebsiteServiceImpl(websiteRepository, new WebsiteMapper(), properties);
 
         UUID id1 = UUID.randomUUID();
         UUID id2 = UUID.randomUUID();

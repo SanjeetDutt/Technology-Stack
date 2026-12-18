@@ -11,12 +11,23 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 /**
  * JPA entity recording a single crawl execution for a monitored website.
  */
 @Entity
 @Table(name = "crawl_history")
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class CrawlHistory {
 
     @Id
@@ -37,35 +48,4 @@ public class CrawlHistory {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "status", referencedColumnName = "status", nullable = false)
     private CrawlStatus status;
-
-    protected CrawlHistory() {
-        // Required by JPA
-    }
-
-    public CrawlHistory(Website website, Instant runAt, Instant seenAt, CrawlStatus status) {
-        this.website = website;
-        this.runAt = runAt;
-        this.seenAt = seenAt;
-        this.status = status;
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public Website getWebsite() {
-        return website;
-    }
-
-    public Instant getRunAt() {
-        return runAt;
-    }
-
-    public Instant getSeenAt() {
-        return seenAt;
-    }
-
-    public CrawlStatus getStatus() {
-        return status;
-    }
 }

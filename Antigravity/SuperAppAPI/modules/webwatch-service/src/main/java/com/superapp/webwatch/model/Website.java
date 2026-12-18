@@ -8,12 +8,23 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 /**
  * JPA entity representing a monitored website definition.
  */
 @Entity
 @Table(name = "website")
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class Website {
 
     private static final int LABEL_MAX_LENGTH = 255;
@@ -33,44 +44,10 @@ public class Website {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @Builder.Default
     @Column(name = "is_paused", nullable = false)
-    private boolean isPaused;
+    private boolean isPaused = false;
 
     @Column(name = "deleted_at")
     private Instant deletedAt;
-
-    protected Website() {
-        // Required by JPA
-    }
-
-    public Website(String label, String url, Instant createdAt, boolean isPaused) {
-        this.label = label;
-        this.url = url;
-        this.createdAt = createdAt;
-        this.isPaused = isPaused;
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public String getLabel() {
-        return label;
-    }
-
-    public String getUrl() {
-        return url;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
-
-    public boolean isPaused() {
-        return isPaused;
-    }
-
-    public Instant getDeletedAt() {
-        return deletedAt;
-    }
 }

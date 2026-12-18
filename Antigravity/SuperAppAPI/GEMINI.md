@@ -205,8 +205,51 @@ Keep resources separated cleanly (`src/main/resources/` for minimal bootstrap co
     - `DEBUG` for detailed troubleshooting (never noisy loops in production).
         
 - **No Forbidden Outputs or Leaks**: Never use `System.out.println`, `System.err.println`, or `e.printStackTrace()`. Never log passwords, tokens, secret keys, payment details, or sensitive PII.
+### 13. Service Interface & Implementation Separation
+-  **Separate Contract from Implementation:** Define a dedicated interface for every business service and keep its concrete implementation in a sibling `impl` subpackage under `service`.
+    * **Package Layout:**
+```text
+      ├── service/
+      │   ├── <Domain>Service.java
+      │   └── impl/
+      │       └── <Domain>ServiceImpl.java
+```
+-  **Naming Convention:** Name interfaces `<Domain>Service` and implementations `<Domain>ServiceImpl` (for example, `WebWatchService` and `WebWatchServiceImpl`).
+- **Dependency Injection:** Controllers, schedulers, and collaborating services must depend on the `<Domain>Service` interface via constructor injection (`private final`), never directly on the `*Impl` class.
+* **Annotation Placement:** Place `@Service`, `@Transactional`, and logging fields (`LoggerFactory.getLogger(...)`) on the `*Impl` class—keep the interface free of Spring stereotypes and implementation concerns.
+* **Clean Public Contracts:** Expose only business operations using DTOs or immutable domain models in interface signatures; keep internal helper methods `private` in the `*Impl` class and annotate implemented methods with `@Override`.
 
+### 14. Entity Boilerplate Reduction (Lombok)
 
+- **Use Lombok Annotations Instead of Boilerplate:** Do not write manual getters, setters, or builder classes inside JPA entity classes. Use `@Getter`, `@Setter`, and `@Builder` from Lombok to keep entities concise and readable.
+* **Required Constructors with `@Builder`:** Because `@Builder` suppresses the default no-args constructor required by JPA/Hibernate, pair it with `@NoArgsConstructor(access = AccessLevel.PROTECTED)` and `@AllArgsConstructor(access = AccessLevel.PRIVATE)`.
+* **Default Field Values:** Annotate any initialized field (such as flags, timestamps, or collections) with `@Builder.Default` so the builder preserves the default value instead of setting it to `null` or `false`.
+* **Avoid `@Data` on Entities:** Do not use `@Data` (or unfiltered `@EqualsAndHashCode` / `@ToString`) on `@Entity` classes—generated `equals`, `hashCode`, and `toString` across all fields can cause `LazyInitializationException`, infinite recursion on bidirectional mappings, and broken collection behavior across entity state transitions
+* **Class Layout Example:**
+```java
+      @Entity
+      @Table(name = "website")
+      @Getter
+      @Setter
+      @Builder
+      @NoArgsConstructor(access = AccessLevel.PROTECTED)
+      @AllArgsConstructor(access = AccessLevel.PRIVATE)
+      public class Website {
+
+          @Id
+          @GeneratedValue(strategy = GenerationType.IDENTITY)
+          private Long id;
+
+          @Column(nullable = false)
+          private String url;
+
+          @Builder.Default
+          @Column(nullable = false)
+          private boolean active = true;
+      }
+```
+-  **Build & IDE Setup:** Ensure `org.projectlombok:lombok` is declared in Maven (and configured in `maven-compiler-plugin`'s `annotationProcessorPaths` if needed for your build setup), with annotation processing enabled in your IDE.
+* **DTOs vs. Entities:** Reserve `@Getter`, `@Setter`, and `@Builder` for mutable JPA entities; prefer immutable Java `record` types for DTOs, API requests, and responses.
 ## Example
 ```Java
 package com.example.orders.service;
@@ -228,7 +271,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public class OrderService {
+public class OrderServiceImpl {
 
     // Maximum line items allowed in a single standard checkout request
     private static final int MAX_ITEMS_PER_ORDER = 50;
